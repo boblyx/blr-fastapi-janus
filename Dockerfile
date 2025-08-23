@@ -1,13 +1,9 @@
 # syntax=docker/dockerfile:1
-FROM python:3.10.13-slim
+FROM python:3.12.11-slim
+COPY --from=ghcr.io/astral-sh/uv:0.8.13 /uv /uvx /bin/
 
+ADD . /app
 WORKDIR /app
-COPY . .
 
-# Modify below to pull from separate apt mirror
-#RUN #sed -i -e 's/http:\/\/archive\.ubuntu\.com\/ubuntu\//https:\/\/mirror\.coganng\.com\/debian\//' /etc/apt/sources.list && \
-#    #sed -i -e 's/.*security.*//' /etc/apt/sources.list && \
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-
-RUN pip install -r requirements.txt
-CMD python api.py
+RUN uv sync --locked
+CMD ["uv", "run", "src/main.py"]

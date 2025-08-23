@@ -1,5 +1,4 @@
 set -o allexport
 source .env.dev
-source venv/bin/activate
-python api.py
+uv run src/main.py
 set +o allexport

@@ -3,6 +3,7 @@ subapp.py
 
 Sub app to be mounted on main FastAPI app.
 """
+
 import os
 import sys
 
@@ -15,16 +16,15 @@ from Models.Object import Obj
 env = os.environ
 sub_app = FastAPI(root_path=env["SUB_PATH"])
 
+
 @sub_app.get("/")
 def test(request: Request):
-    """Returns health of subapp.
-    """
+    """Returns health of subapp."""
     # Returns stateful object from parent app
     return request.state.persist_obj
 
+
 @sub_app.post("/add")
 def add(obj: Obj):
-    """Adds object
-    """
+    """Adds object"""
     return obj
-

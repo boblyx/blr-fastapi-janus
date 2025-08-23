@@ -7,3 +7,4 @@ out
 !out/.gitignore
 *.env*
 !sample.env
+uv.lock

@@ -1,9 +1,0 @@
-fastAPI
-uvicorn
-httpx
-aiofiles
-aiohttp
-python-multipart
-
-pytest
-pytest-dotenv

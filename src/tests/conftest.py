@@ -4,11 +4,10 @@ Allow test to be run in a certain order.
 
 """
 
+
 def pytest_collection_modifyitems(items):
     """Modifies test items in place to ensure test modules run in a given order."""
-    MODULE_ORDER = ["test_main.test_main_root"
-                    ,"test_main.test_sub_root"
-                    ]
+    MODULE_ORDER = ["test_main.test_main_root", "test_main.test_sub_root"]
     module_mapping = {item: item.module.__name__ for item in items}
 
     sorted_items = items[:]
