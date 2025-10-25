@@ -1,4 +1,4 @@
 set -o allexport
-source .env.dev
+source .env
 uv run src/main.py
 set +o allexport

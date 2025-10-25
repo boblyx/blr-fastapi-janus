@@ -1,8 +1,11 @@
-# Fast API Boilerplate
-- This repo contains boilerplate setup for FastAPI applications.
-- Describe solution here
+# Fast API + JanusGraph Boilerplate
+This repo contains boilerplate setup for FastAPI applications using [JanusGraph](https://github.com/janusgraph/janusgraph)
 
 ## Development
+1. Start a local Apache Cassandra and JanusGraph containers
+    ```bash
+    docker compose up -d db cassandra
+    ```
 1. Install `uv` for package management
     ```bash
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -31,7 +34,11 @@
     ```
 
 ## Stack
-- List stack components here
+|Technology| Purpose|
+|---|---|
+|FastAPI|API Framework|
+|JanusGraph|GraphDB|
+|Apache Cassandra|Storage backend|
 
 ## Contributors
 - Bob YX Lee

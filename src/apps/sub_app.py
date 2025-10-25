@@ -10,9 +10,6 @@ import sys
 from fastapi import FastAPI, Request, HTTPException, status, Response, APIRouter
 from fastapi.encoders import jsonable_encoder
 
-sys.path.append(os.path.join(os.getcwd(), "packages"))
-from Models.Object import Obj
-
 env = os.environ
 sub_app = FastAPI(root_path=env["SUB_PATH"])
 
@@ -25,6 +22,5 @@ def test(request: Request):
 
 
 @sub_app.post("/add")
-def add(obj: Obj):
-    """Adds object"""
+def add(obj: str):
     return obj
